@@ -31,7 +31,7 @@ def _status(hp, thresholds):
     for row in thresholds:
         if int(row["min"]) <= hp <= int(row["max"]):
             return row["status"]
-    return "recover" if hp <= 0 else "healthy"
+    return "需要恢复" if hp <= 0 else "健康"
 
 
 def _rules(db, session=None):

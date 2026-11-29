@@ -15,7 +15,7 @@
 {% if pet %}
 <section class="card pet-summary">
   <span class="pet-face">{{ {'cat':'🐱','dog':'🐶','rabbit':'🐰','dinosaur':'🦖'}.get(pet.species, '🐾') }}</span>
-  <div><strong>{{ pet.name }}</strong><p>{{ pet.status }} · {{ pet.hp }}/{{ pet.max_hp }} HP</p></div>
+  <div><strong>{{ pet.name }}</strong><p>{{ {'healthy':'健康','good':'良好','care':'需要照顾','weak':'虚弱','recover':'需要恢复'}.get(pet.status, '健康') }} · {{ pet.hp }}/{{ pet.max_hp }} HP</p></div>
   <a class="btn btn--ghost btn--sm" href="{{ url_for('parent.kid_pet', kid_id=kid._id) }}">管理宠物</a>
 </section>
 {% else %}
@@ -56,7 +56,7 @@
           {% include 'parent/_decide_redemption.html' %}
         {% else %}
           <span class="stamp stamp--{{ 'done' if r.status == 'approved' else 'out' }}">
-            {{ 'Given' if r.status == 'approved' else 'Refunded' }}
+            {{ '已兑换' if r.status == 'approved' else '已退回' }}
           </span>
         {% endif %}
       </div>

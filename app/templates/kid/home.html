@@ -23,11 +23,11 @@
     <div class="goal__top">
       <span class="goal__emoji">{{ goal.emoji }}</span>
       <div class="goal__text">
-        <p class="goal__label">{{ 'Saving for' if goal_chosen else 'Next reward' }}</p>
+        <p class="goal__label">{{ '正在为它存积分' if goal_chosen else '下一项奖励' }}</p>
         <h2 class="goal__title">{{ goal.title }}</h2>
       </div>
       {% if goal_reached %}
-        <a class="btn btn--buy btn--sm" href="{{ url_for('kid.shop') }}">Go get it!</a>
+        <a class="btn btn--buy btn--sm" href="{{ url_for('kid.shop') }}">去用积分换奖励吧！</a>
       {% else %}
         <span class="goal__togo">还差 {{ goal.cost - kid.points }} 积分</span>
       {% endif %}
@@ -39,10 +39,10 @@
         <form method="post" action="{{ url_for('kid.set_goal', reward_id='clear') }}">
           {{ csrf_field() }}
           <input type="hidden" name="next" value="{{ url_for('kid.home') }}">
-          <button class="linkbtn" type="submit">Stop saving for this</button>
+          <button class="linkbtn" type="submit">取消为它存积分</button>
         </form>
       {% else %}
-        <a class="linkbtn" href="{{ url_for('kid.shop') }}">Pick something to save for</a>
+        <a class="linkbtn" href="{{ url_for('kid.shop') }}">选定一个目标，为它存积分</a>
       {% endif %}
     </div>
   </section>
@@ -51,18 +51,18 @@
     <div class="goal__top">
       <span class="goal__emoji">&#127881;</span>
       <div class="goal__text">
-        <p class="goal__label">You're rich!</p>
-        <h2 class="goal__title">You can afford {{ affordable | length }} reward{{ '' if affordable|length == 1 else 's' }}</h2>
+        <p class="goal__label">你很有钱哦！</p>
+        <h2 class="goal__title">你的积分可以换 {{ affordable | length }} 奖励 {{ '' if affordable|length == 1 else '' }}</h2>
       </div>
-      <a class="btn btn--primary btn--sm" href="{{ url_for('kid.shop') }}">Go shopping</a>
+      <a class="btn btn--primary btn--sm" href="{{ url_for('kid.shop') }}">去兑换奖励</a>
     </div>
   </section>
 {% endif %}
 
 <section class="section">
   <div class="section__head">
-    <h2>Today's quests</h2>
-    <span class="section__hint">{{ open_quests | length }} left</span>
+    <h2>今天的任务</h2>
+    <span class="section__hint">剩下 {{ open_quests | length }} 个</span>
   </div>
 
   <div class="quests">
@@ -115,7 +115,7 @@
     {% else %}
       <div class="empty">
         <div class="empty__emoji">&#127807;</div>
-        <p>No quests right now. Enjoy the break!</p>
+        <p>目前没有任务。先休息一下吧！</p>
       </div>
     {% endfor %}
   </div>
@@ -123,8 +123,8 @@
 
 <section class="section">
   <div class="section__head">
-    <h2>Recent points</h2>
-    <a class="section__link" href="{{ url_for('kid.stuff') }}">See all</a>
+    <h2>最近获得积分</h2>
+    <a class="section__link" href="{{ url_for('kid.stuff') }}">查看所有</a>
   </div>
   <div class="card feed">
     {% for t in history %}
@@ -136,7 +136,7 @@
         </div>
       </div>
     {% else %}
-      <div class="empty"><p>Nothing yet — go earn some points!</p></div>
+      <div class="empty"><p>还没有获得积分——去赚取一些积分吧！</p></div>
     {% endfor %}
   </div>
 </section>
