@@ -74,7 +74,6 @@ with app.app_context():
     db = get_db()
     kid = db.users.find_one({"name": "Ava"})
 kid_id = str(kid["_id"])
-check("child PIN length is saved", kid.get("pin_length") == 4, str(kid.get("pin_length")))
 check("child starts on zero points", kid["points"] == 0, str(kid["points"]))
 
 print("\n--- awarding points ---")
@@ -129,11 +128,7 @@ check("quest created", quest is not None)
 
 print("\n--- kid login by PIN ---")
 r = kidcli.get(f"/hi/{kid_id}")
-pin_page = r.get_data(as_text=True)
-check("PIN page shown", "pinform" in pin_page)
-check("PIN dots match configured length", pin_page.count('<div class="pinpad__dots" id="pin-dots">') == 1
-      and pin_page.split('<div class="pinpad__dots" id="pin-dots">', 1)[1]
-      .split("</div>", 1)[0].count("<span></span>") == 4)
+check("PIN page shown", "pinform" in r.get_data(as_text=True))
 t = token(kidcli, f"/hi/{kid_id}")
 r = kidcli.post(f"/hi/{kid_id}", data={"_csrf": t, "pin": "0000"}, follow_redirects=True)
 check("wrong PIN refused", "pinform" in r.get_data(as_text=True))

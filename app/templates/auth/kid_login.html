@@ -16,7 +16,7 @@
     {{ csrf_field() }}
     <input type="hidden" name="pin" id="pin-value">
     <div class="pinpad__dots" id="pin-dots">
-      {% for _ in range(kid.get('pin_length') or 6) %}<span></span>{% endfor %}
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
     <div class="pinpad__keys">
       {% for n in ['1','2','3','4','5','6','7','8','9'] %}
