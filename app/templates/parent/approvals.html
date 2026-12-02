@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}待审批 · {{ family_name }}{% endblock %}
+{% block title %}{{ _('待审批') }} · {{ family_name }}{% endblock %}
 
 {% block content %}
 <div class="section__head section__head--page">
-  <h2>待审批</h2>
+  <h2>{{ _('待审批') }}</h2>
   <span class="section__hint">{{ (redemptions | length) + (claims | length) }} 项待处理</span>
 </div>
 

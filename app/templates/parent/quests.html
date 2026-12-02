@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}任务管理 · {{ family_name }}{% endblock %}
+{% block title %}{{ _('任务管理') }} · {{ family_name }}{% endblock %}
 
 {% block content %}
 <div class="section__head section__head--page">
-  <h2>任务管理</h2>
+  <h2>{{ _('任务管理') }}</h2>
   <span class="section__hint">{{ quests | selectattr('active') | list | length }} 项启用中</span>
 </div>
 
 <section class="card card--form">
-  <h2 class="card__title">添加任务</h2>
+  <h2 class="card__title">{{ _('添加任务') }}</h2>
   <p class="card__note">孩子提交完成申请后，由家长审批；批准后才会发放积分。每周期次数大于 1 时，可重复完成该任务。</p>
   <form method="post" action="{{ url_for('parent.create_quest') }}" class="formgrid">
     {{ csrf_field() }}
@@ -17,11 +17,11 @@
       <input name="emoji" maxlength="4" value="&#11088;" class="emoji-input">
     </label>
     <label class="field field--grow">
-      <span>任务名称</span>
+      <span>{{ _('任务名称') }}</span>
       <input name="title" required maxlength="80" placeholder="整理房间">
     </label>
     <label class="field field--num">
-      <span>奖励积分</span>
+      <span>{{ _('奖励积分') }}</span>
       <input name="points" type="number" min="1" max="1000" value="5" inputmode="numeric" required>
     </label>
     <label class="field field--num">
@@ -55,7 +55,7 @@
         {% endfor %}
       </div>
     </fieldset>
-    <button class="btn btn--primary" type="submit">添加任务</button>
+    <button class="btn btn--primary" type="submit">{{ _('添加任务') }}</button>
   </form>
 </section>
 
@@ -84,11 +84,11 @@
           <input name="emoji" maxlength="4" value="{{ q.emoji }}" class="emoji-input">
         </label>
         <label class="field field--grow">
-          <span>任务名称</span>
+          <span>{{ _('任务名称') }}</span>
           <input name="title" value="{{ q.title }}" maxlength="80" required>
         </label>
         <label class="field field--num">
-          <span>奖励积分</span>
+          <span>{{ _('奖励积分') }}</span>
           <input name="points" type="number" min="1" max="1000" value="{{ q.points }}" required>
         </label>
         <label class="field field--num">
@@ -126,12 +126,12 @@
           </div>
         </fieldset>
         <div class="rowcard__actions">
-          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">保存</button>
+          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">{{ _('保存') }}</button>
           <button class="btn btn--ghost btn--sm" type="submit" name="action" value="toggle">
             {{ '恢复' if not q.active else '暂停' }}
           </button>
           <button class="btn btn--danger btn--sm" type="submit" name="action" value="delete"
-                  data-confirm="确定删除任务「{{ q.title }}」吗？">删除</button>
+                  data-confirm="确定删除任务「{{ q.title }}」吗？">{{ _('删除') }}</button>
         </div>
       </form>
     </details>

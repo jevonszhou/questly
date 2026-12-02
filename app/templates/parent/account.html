@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}我的账号 &middot; {{ family_name }}{% endblock %}
+{% block title %}{{ _('我的账号') }} &middot; {{ family_name }}{% endblock %}
 
 {% block content %}
 <a class="backlink" href="{{ url_for('parent.family') }}">&larr; 家庭</a>
@@ -13,23 +13,23 @@
 </section>
 
 <section class="card card--form">
-  <h2 class="card__title">账号信息</h2>
+  <h2 class="card__title">{{ _('账号信息') }}</h2>
   <form method="post" action="{{ url_for('parent.update_profile') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--grow">
-      <span>姓名</span>
+      <span>{{ _('姓名') }}</span>
       <input name="name" value="{{ me.name }}" maxlength="40" required>
     </label>
     <label class="field field--grow">
       <span>电子邮箱 <em>(可用于登录)</em></span>
       <input name="email" type="email" value="{{ me.email }}" required autocomplete="email">
     </label>
-    <label class="field field--grow"><span>用户名（可选，用于登录）</span>
-      <input name="username" value="{{ me.username or '' }}" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="username" placeholder="字母、数字、下划线、点或连字符">
+    <label class="field field--grow"><span>{{ _('用户名（可选，用于登录）') }}</span>
+      <input name="username" value="{{ me.username or '' }}" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="username" placeholder="{{ _('字母、数字、下划线、点或连字符') }}">
     </label>
 
     <fieldset class="field field--full">
-      <span>头像</span>
+      <span>{{ _('头像') }}</span>
       <div class="avatarpick">
         {% for a in avatars %}
           <label>
@@ -40,34 +40,34 @@
       </div>
     </fieldset>
 
-    <button class="btn btn--primary" type="submit">保存</button>
+    <button class="btn btn--primary" type="submit">{{ _('保存') }}</button>
   </form>
 </section>
 
 <section class="card card--form">
-  <h2 class="card__title">你的通知将发送到哪里</h2>
+  <h2 class="card__title">{{ _('你的通知将发送到哪里') }}</h2>
   <p class="card__note">你始终可以在应用内看到这些通知。添加通知渠道后，也可在手机上接收。</p>
   {% set owner = me %}
   {% include 'partials/channels.html' %}
 </section>
 
 <section class="card card--form">
-  <h2 class="card__title">修改密码</h2>
+  <h2 class="card__title">{{ _('修改密码') }}</h2>
   <form method="post" action="{{ url_for('parent.change_password') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--grow">
-      <span>当前密码</span>
+      <span>{{ _('当前密码') }}</span>
       <input name="current_password" type="password" required autocomplete="current-password">
     </label>
     <label class="field field--grow">
-      <span>新密码</span>
+      <span>{{ _('新密码') }}</span>
       <input name="new_password" type="password" required minlength="8" autocomplete="new-password">
     </label>
     <label class="field field--grow">
-      <span>确认密码</span>
+      <span>{{ _('确认密码') }}</span>
       <input name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
     </label>
-    <button class="btn btn--primary" type="submit">修改密码</button>
+    <button class="btn btn--primary" type="submit">{{ _('修改密码') }}</button>
   </form>
 </section>
 {% endblock %}

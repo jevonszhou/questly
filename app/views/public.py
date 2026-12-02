@@ -1,12 +1,29 @@
 import os
 
-from flask import (Blueprint, current_app, g, jsonify, redirect,
+from flask import (Blueprint, current_app, g, jsonify, redirect, request,
                    render_template, send_from_directory, url_for)
 
 from ..db import get_db
 from ..models import has_any_parent, list_kids
+from ..i18n import LANGUAGES
+from .helpers import safe_next
 
 bp = Blueprint("public", __name__)
+
+
+@bp.post("/language")
+def language():
+    locale = request.form.get("locale", "")
+    if locale and locale not in LANGUAGES:
+        return "Invalid language", 400
+    response = redirect(safe_next(url_for("public.index")))
+    if locale:
+        response.set_cookie("questly_locale", locale, max_age=365 * 24 * 60 * 60,
+                            httponly=True, samesite="Lax",
+                            secure=current_app.config["SESSION_COOKIE_SECURE"])
+    else:
+        response.delete_cookie("questly_locale")
+    return response
 
 
 @bp.get("/")

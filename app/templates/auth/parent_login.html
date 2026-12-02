@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}家长登录 · {{ family_name }}{% endblock %}
+{% block title %}{{ _('家长登录') }} · {{ family_name }}{% endblock %}
 {% block body_class %}gate{% endblock %}
 {% block chrome %}{% endblock %}
 
@@ -7,29 +7,29 @@
 <div class="gate__wrap gate__wrap--narrow">
   <div class="gate__logo">
     <span class="gate__face">&#129485;</span>
-    <h1 class="gate__title">家长登录</h1>
-    <p class="gate__sub">管理家庭、任务、积分和奖励商城。</p>
+    <h1 class="gate__title">{{ _('家长登录') }}</h1>
+    <p class="gate__sub">{{ _('管理家庭、任务、积分和奖励商城。') }}</p>
   </div>
 
   <form class="card card--form" method="post">
     {{ csrf_field() }}
     <label class="field">
-      <span>用户名或邮箱</span>
+      <span>{{ _('用户名或邮箱') }}</span>
       <input name="email" type="text" required autocomplete="username"
              value="{{ remembered }}" {{ '' if remembered else 'autofocus' }}>
     </label>
     <label class="field">
-      <span>密码</span>
+      <span>{{ _('密码') }}</span>
       <input name="password" type="password" required autocomplete="current-password"
              {{ 'autofocus' if remembered }}>
     </label>
 
     <label class="checkline">
       <input type="checkbox" name="remember" value="1" checked>
-      <span>在此设备上保持登录</span>
+      <span>{{ _('在此设备上保持登录') }}</span>
     </label>
 
-    <button class="btn btn--primary btn--block" type="submit">登录</button>
+    <button class="btn btn--primary btn--block" type="submit">{{ _('登录') }}</button>
   </form>
 
   {% if remembered %}

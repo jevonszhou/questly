@@ -1,6 +1,7 @@
 from flask import (Blueprint, flash, g, jsonify, redirect, render_template,
                    request, url_for, current_app)
 from pymongo.errors import DuplicateKeyError
+from ..i18n import LANGUAGES
 
 from ..db import get_db
 from ..models import (AVATARS, COLORS, PARENT_AVATARS, REPEAT_CHOICES,
@@ -207,8 +208,8 @@ def settings():
             ZoneInfo(timezone_name)
         except (ZoneInfoNotFoundError, ValueError):
             error = "时区无效。"
-        if locale != "zh_CN":
-            error = "当前版本仅支持简体中文。"
+        if locale not in LANGUAGES:
+            error = "语言无效。"
         if not name:
             error = "请填写家庭名称。"
         if error:

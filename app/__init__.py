@@ -24,6 +24,7 @@ except ImportError:  # pragma: no cover
 
 from .db import get_db, init_mongo
 from .models import COLORS, get_user, pending_count
+from .i18n import LANGUAGES, translate
 
 APP_NAME = "Questly"
 
@@ -139,14 +140,13 @@ def _register_context(app):
         try:
             settings = get_db().family_settings.find_one({"_id": "family"}) or {}
             g.family_name = settings.get("family_name") or app.config["APP_NAME"]
+            preferred = request.cookies.get("questly_locale") or settings.get("default_locale")
+            g.locale = preferred if preferred in LANGUAGES else "zh_CN"
             name = settings.get("timezone") or app.config["TIMEZONE"]
             app.config["TIMEZONE"] = name
             app.config["TZINFO"] = ZoneInfo(name)
-            g.locale = (getattr(g, "user", None) or {}).get("locale") or \
-                settings.get("default_locale") or app.config["PREFERRED_LOCALE"]
         except (ZoneInfoNotFoundError, ValueError):
             app.config["TZINFO"] = timezone.utc
-            g.locale = app.config["PREFERRED_LOCALE"]
 
     @app.context_processor
     def inject():
@@ -172,6 +172,8 @@ def _register_context(app):
             "app_name": app.config["APP_NAME"],
             "family_name": family_name or app.config["APP_NAME"],
             "locale": getattr(g, "locale", "zh_CN"),
+            "languages": LANGUAGES,
+            "_": translate,
             "celebrate": session.pop("celebrate", None),
             "current_user": getattr(g, "user", None),
             "approvals_waiting": approvals,
@@ -201,7 +203,7 @@ def _register_filters(app):
             return ""
         if getattr(g, "locale", "zh_CN") == "zh_CN":
             return local.strftime("%Y年%m月%d日 %H:%M")
-        return local.strftime("%-d %b, %-I:%M%p").replace("AM", "am").replace("PM", "pm")
+        return local.strftime("%d %b, %I:%M%p").lstrip("0").replace("AM", "am").replace("PM", "pm")
 
     @app.template_filter("ago")
     def fmt_ago(value):
@@ -224,7 +226,7 @@ def _register_filters(app):
             return f"{days} 天前" if zh else f"{days} day{'s' if days > 1 else ''} ago"
         if zh:
             return local.strftime("%m月%d日")
-        return local.strftime("%-d %b")
+        return local.strftime("%d %b").lstrip("0")
 
     @app.template_filter("signed")
     def fmt_signed(value):

@@ -27,7 +27,7 @@
         <h2 class="goal__title">{{ goal.title }}</h2>
       </div>
       {% if goal_reached %}
-        <a class="btn btn--buy btn--sm" href="{{ url_for('kid.shop') }}">去用积分换奖励吧！</a>
+        <a class="btn btn--buy btn--sm" href="{{ url_for('kid.shop') }}">{{ _('去用积分换奖励吧！') }}</a>
       {% else %}
         <span class="goal__togo">还差 {{ goal.cost - kid.points }} 积分</span>
       {% endif %}
@@ -39,10 +39,10 @@
         <form method="post" action="{{ url_for('kid.set_goal', reward_id='clear') }}">
           {{ csrf_field() }}
           <input type="hidden" name="next" value="{{ url_for('kid.home') }}">
-          <button class="linkbtn" type="submit">取消为它存积分</button>
+          <button class="linkbtn" type="submit">{{ _('取消为它存积分') }}</button>
         </form>
       {% else %}
-        <a class="linkbtn" href="{{ url_for('kid.shop') }}">选定一个目标，为它存积分</a>
+        <a class="linkbtn" href="{{ url_for('kid.shop') }}">{{ _('选定一个目标，为它存积分') }}</a>
       {% endif %}
     </div>
   </section>
@@ -54,14 +54,14 @@
         <p class="goal__label">你很有钱哦！</p>
         <h2 class="goal__title">你的积分可以换 {{ affordable | length }} 奖励 {{ '' if affordable|length == 1 else '' }}</h2>
       </div>
-      <a class="btn btn--primary btn--sm" href="{{ url_for('kid.shop') }}">去兑换奖励</a>
+      <a class="btn btn--primary btn--sm" href="{{ url_for('kid.shop') }}">{{ _('去兑换奖励') }}</a>
     </div>
   </section>
 {% endif %}
 
 <section class="section">
   <div class="section__head">
-    <h2>今天的任务</h2>
+    <h2>{{ _('今天的任务') }}</h2>
     <span class="section__hint">剩下 {{ open_quests | length }} 个</span>
   </div>
 
@@ -85,7 +85,7 @@
         {% elif q.state == 'open' %}
           <form method="post" action="{{ url_for('kid.finish_quest', quest_id=q._id) }}">
             {{ csrf_field() }}{{ idempotency_field() }}
-            <button class="btn btn--go" type="submit">申请完成</button>
+            <button class="btn btn--go" type="submit">{{ _('申请完成') }}</button>
           </form>
         {% elif q.state == 'pending' %}
           <span class="stamp stamp--wait">Waiting&nbsp;&#9203;</span>
@@ -115,7 +115,7 @@
     {% else %}
       <div class="empty">
         <div class="empty__emoji">&#127807;</div>
-        <p>目前没有任务。先休息一下吧！</p>
+        <p>{{ _('目前没有任务。先休息一下吧！') }}</p>
       </div>
     {% endfor %}
   </div>
@@ -123,8 +123,8 @@
 
 <section class="section">
   <div class="section__head">
-    <h2>最近获得积分</h2>
-    <a class="section__link" href="{{ url_for('kid.stuff') }}">查看所有</a>
+    <h2>{{ _('最近获得积分') }}</h2>
+    <a class="section__link" href="{{ url_for('kid.stuff') }}">{{ _('查看所有') }}</a>
   </div>
   <div class="card feed">
     {% for t in history %}
@@ -136,7 +136,7 @@
         </div>
       </div>
     {% else %}
-      <div class="empty"><p>还没有获得积分——去赚取一些积分吧！</p></div>
+      <div class="empty"><p>{{ _('还没有获得积分——去赚取一些积分吧！') }}</p></div>
     {% endfor %}
   </div>
 </section>

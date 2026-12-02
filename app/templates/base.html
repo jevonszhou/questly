@@ -26,6 +26,18 @@
       {% if current_user and current_user.role == 'kid' %}data-theme="{{ current_user.theme or 'grape' }}"{% endif %}>
   <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
+  <form method="post" action="{{ url_for('public.language') }}" class="language-picker">
+    {{ csrf_field() }}
+    <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+    <label>{{ _('语言') }}
+      <select name="locale">
+        <option value="">{{ _('跟随家庭设置') }}</option>
+        {% for code, name in languages.items() %}<option value="{{ code }}" {{ 'selected' if request.cookies.get('questly_locale') == code }}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">{{ _('切换') }}</button>
+  </form>
+
   {% block chrome %}{% include 'partials/topbar.html' %}{% endblock %}
 
   <main class="page">

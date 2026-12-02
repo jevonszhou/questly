@@ -1,19 +1,19 @@
 {% extends 'base.html' %}
-{% block title %}家庭成员 · {{ family_name }}{% endblock %}
+{% block title %}{{ _('家庭成员') }} · {{ family_name }}{% endblock %}
 
 {% block content %}
-<div class="section__head section__head--page"><h2>家庭成员</h2></div>
+<div class="section__head section__head--page"><h2>{{ _('家庭成员') }}</h2></div>
 
 <section class="card card--form">
-  <h2 class="card__title">添加孩子</h2>
+  <h2 class="card__title">{{ _('添加孩子') }}</h2>
   <form method="post" action="{{ url_for('parent.add_kid') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--grow">
-      <span>姓名</span>
+      <span>{{ _('姓名') }}</span>
       <input name="name" required maxlength="40" placeholder="小明">
     </label>
     <label class="field field--num">
-      <span>初始积分</span>
+      <span>{{ _('初始积分') }}</span>
       <input name="points" type="number" min="0" max="100000" value="0" inputmode="numeric">
     </label>
     <label class="field field--num">
@@ -23,7 +23,7 @@
     </label>
 
     <fieldset class="field field--full">
-      <span>选择头像</span>
+      <span>{{ _('选择头像') }}</span>
       <div class="avatarpick">
         {% for a in avatars %}
           <label>
@@ -35,7 +35,7 @@
     </fieldset>
 
     <fieldset class="field field--full">
-      <span>选择颜色</span>
+      <span>{{ _('选择颜色') }}</span>
       <div class="colourpick">
         {% for name, hex in colors %}
           <label title="{{ name }}">
@@ -46,7 +46,7 @@
       </div>
     </fieldset>
 
-    <button class="btn btn--primary" type="submit">添加孩子</button>
+    <button class="btn btn--primary" type="submit">{{ _('添加孩子') }}</button>
   </form>
 </section>
 
@@ -66,11 +66,11 @@
       <form method="post" action="{{ url_for('parent.update_kid', kid_id=kid._id) }}" class="formgrid">
         {{ csrf_field() }}
         <label class="field field--grow">
-          <span>姓名</span>
+          <span>{{ _('姓名') }}</span>
           <input name="name" value="{{ kid.name }}" maxlength="40" required>
         </label>
         <fieldset class="field field--full">
-          <span>头像</span>
+          <span>{{ _('头像') }}</span>
           <div class="avatarpick">
             {% for a in avatars %}
               <label>
@@ -81,7 +81,7 @@
           </div>
         </fieldset>
         <fieldset class="field field--full">
-          <span>颜色</span>
+          <span>{{ _('颜色') }}</span>
           <div class="colourpick">
             {% for name, hex in colors %}
               <label title="{{ name }}">
@@ -92,7 +92,7 @@
           </div>
         </fieldset>
         <div class="rowcard__actions">
-          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">保存</button>
+          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">{{ _('保存') }}</button>
         </div>
       </form>
 
@@ -100,11 +100,11 @@
         {{ csrf_field() }}
         <input type="hidden" name="action" value="pin">
         <label class="field field--num">
-          <span>重置 PIN</span>
+          <span>{{ _('重置 PIN') }}</span>
           <input name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6"
                  placeholder="输入 4 至 6 位数字" autocomplete="off" required>
         </label>
-        <button class="btn btn--ghost btn--sm" type="submit">更新 PIN</button>
+        <button class="btn btn--ghost btn--sm" type="submit">{{ _('更新 PIN') }}</button>
       </form>
 
       <div class="rowcard__body">
@@ -126,12 +126,12 @@
   {% else %}
     <div class="empty empty--big">
       <div class="empty__emoji">&#128118;</div>
-      <p>还没有添加孩子。</p>
+      <p>{{ _('还没有添加孩子。') }}</p>
     </div>
   {% endfor %}
 </div>
 
-<div class="section__head"><h2>家长</h2></div>
+<div class="section__head"><h2>{{ _('家长') }}</h2></div>
 
 <div class="stacklist">
   {% for p in parents %}
@@ -186,26 +186,26 @@
 </div>
 
 <section class="card card--form">
-    <h2 class="card__title">添加家长</h2>
+    <h2 class="card__title">{{ _('添加家长') }}</h2>
   <form method="post" action="{{ url_for('parent.add_parent') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--grow">
-      <span>姓名</span>
-      <input name="name" required maxlength="40" placeholder="家长姓名">
+      <span>{{ _('姓名') }}</span>
+      <input name="name" required maxlength="40" placeholder="{{ _('家长姓名') }}">
     </label>
     <label class="field field--grow">
-      <span>电子邮箱</span>
+      <span>{{ _('电子邮箱') }}</span>
       <input name="email" type="email" required autocomplete="off">
     </label>
     <label class="field field--grow">
-      <span>用户名（可选，用于登录）</span>
-      <input name="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="off" placeholder="字母、数字、下划线、点或连字符">
+      <span>{{ _('用户名（可选，用于登录）') }}</span>
+      <input name="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="off" placeholder="{{ _('字母、数字、下划线、点或连字符') }}">
     </label>
     <label class="field field--grow">
-      <span>密码</span>
+      <span>{{ _('密码') }}</span>
       <input name="password" type="password" required minlength="8" autocomplete="new-password">
     </label>
-    <button class="btn btn--primary" type="submit">添加家长</button>
+    <button class="btn btn--primary" type="submit">{{ _('添加家长') }}</button>
   </form>
 </section>
 {% endblock %}

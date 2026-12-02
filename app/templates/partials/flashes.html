@@ -9,7 +9,7 @@
             {%- elif category == 'warn' -%}&#9888;&#65039;
             {%- else -%}&#128172;{%- endif -%}
           </span>
-          <span>{{ message }}</span>
+          <span>{{ _(message) }}</span>
           <button type="button" class="flash__x" data-dismiss aria-label="Dismiss">&times;</button>
         </div>
       {% endfor %}

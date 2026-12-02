@@ -8,10 +8,10 @@
   <div class="gate__logo">
     <img class="brand__mark brand__mark--xl" src="{{ url_for('static', filename='icons/icon.svg') }}" alt="" width="92" height="92">
     <h1 class="gate__title">{{ app_name }}</h1>
-    <p class="gate__sub">完成任务、赚取积分，用积分兑换奖励。</p>
+    <p class="gate__sub">{{ _('完成任务、赚取积分，用积分兑换奖励。') }}</p>
   </div>
 
-  <h2 class="gate__q">请选择你的身份</h2>
+  <h2 class="gate__q">{{ _('请选择你的身份') }}</h2>
 
   <div class="pickers">
     {% for kid in kids %}
@@ -23,7 +23,7 @@
         {% if kid.pin_hash %}<span class="picker__lock" title="PIN 保护">&#128274;</span>{% endif %}
       </a>
     {% else %}
-      <p class="gate__none">还没有添加孩子，请家长登录后添加。</p>
+      <p class="gate__none">{{ _('还没有添加孩子，请家长登录后添加。') }}</p>
     {% endfor %}
   </div>
 

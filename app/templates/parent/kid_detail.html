@@ -28,7 +28,7 @@
     {{ csrf_field() }}{{ idempotency_field() }}
     <input type="hidden" name="kid_id" value="{{ kid._id }}">
     <input type="hidden" name="next" value="{{ url_for('parent.kid_detail', kid_id=kid._id) }}">
-    <input class="award__reason" name="reason" maxlength="240" placeholder="原因（必填）" required>
+    <input class="award__reason" name="reason" maxlength="240" placeholder="{{ _('原因（必填）') }}" required>
     <div class="award__row">
       {% for n in quick %}
         <button class="btn btn--pill" type="submit" name="amount" value="{{ n }}">+{{ n }}</button>
@@ -36,8 +36,8 @@
     </div>
     <div class="award__custom">
       <input type="number" name="amount" min="1" max="1000" placeholder="0" inputmode="numeric">
-      <button class="btn btn--sm btn--primary" type="submit">奖励</button>
-      <button class="btn btn--sm btn--danger" type="submit" name="negate" value="1">扣除</button>
+      <button class="btn btn--sm btn--primary" type="submit">{{ _('奖励') }}</button>
+      <button class="btn btn--sm btn--danger" type="submit" name="negate" value="1">{{ _('扣除') }}</button>
     </div>
   </form>
 </section>

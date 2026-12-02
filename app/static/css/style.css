@@ -1093,3 +1093,5 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   border: 2px solid var(--line); border-radius: var(--r-md); background: #fbfaff;
   font: inherit;
 }
+.language-picker { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; padding: .4rem 1rem; font-size: .85rem; }
+.language-picker select, .language-picker button { font: inherit; padding: .25rem .4rem; }

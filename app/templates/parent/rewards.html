@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}奖励商城 · {{ family_name }}{% endblock %}
+{% block title %}{{ _('奖励商城') }} · {{ family_name }}{% endblock %}
 
 {% block content %}
 <div class="section__head section__head--page">
-  <h2>奖励商城</h2>
+  <h2>{{ _('奖励商城') }}</h2>
   <span class="section__hint">{{ rewards | selectattr('active') | list | length }} 项上架中</span>
 </div>
 
 <section class="card card--form">
-  <h2 class="card__title">添加奖励</h2>
+  <h2 class="card__title">{{ _('添加奖励') }}</h2>
   <form method="post" action="{{ url_for('parent.create_reward') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--emoji">
@@ -51,8 +51,8 @@
         <label class="field field--num">
           <span>周期</span>
           <select name="stock_period">
-            <option value="daily" >每天</option>
-            <option value="weekly" >每周</option>
+            <option value="daily" >{{ _('每天') }}</option>
+            <option value="weekly" >{{ _('每周') }}</option>
             <option value="monthly" >每月</option>
           </select>
         </label>
@@ -127,8 +127,8 @@
         <label class="field field--num">
           <span>周期</span>
           <select name="stock_period">
-            <option value="daily" {{ 'selected' if r.stock_period == 'daily' }}>每天</option>
-            <option value="weekly" {{ 'selected' if r.stock_period == 'weekly' }}>每周</option>
+            <option value="daily" {{ 'selected' if r.stock_period == 'daily' }}>{{ _('每天') }}</option>
+            <option value="weekly" {{ 'selected' if r.stock_period == 'weekly' }}>{{ _('每周') }}</option>
             <option value="monthly" {{ 'selected' if r.stock_period == 'monthly' }}>每月</option>
           </select>
         </label>
@@ -144,12 +144,12 @@
     </fieldset>
 
         <div class="rowcard__actions">
-          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">保存</button>
+          <button class="btn btn--primary btn--sm" type="submit" name="action" value="save">{{ _('保存') }}</button>
           <button class="btn btn--ghost btn--sm" type="submit" name="action" value="toggle">
             {{ '重新上架' if not r.active else '下架' }}
           </button>
           <button class="btn btn--danger btn--sm" type="submit" name="action" value="delete"
-                  data-confirm="确定从商城删除「{{ r.title }}」吗？">删除</button>
+                  data-confirm="确定从商城删除「{{ r.title }}」吗？">{{ _('删除') }}</button>
         </div>
       </form>
     </details>
