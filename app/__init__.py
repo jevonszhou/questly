@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from flask import Flask, g, render_template, request, session
 from markupsafe import Markup
+from pymongo.errors import PyMongoError
 
 try:  # local development convenience; in Docker the env comes from compose
     from dotenv import load_dotenv
@@ -24,7 +25,7 @@ except ImportError:  # pragma: no cover
 from .db import get_db, init_mongo
 from .models import COLORS, get_user, pending_count
 
-APP_NAME = "Questly家庭"
+APP_NAME = "Questly"
 
 
 def create_app(overrides=None):
@@ -137,6 +138,7 @@ def _register_context(app):
     def apply_family_preferences():
         try:
             settings = get_db().family_settings.find_one({"_id": "family"}) or {}
+            g.family_name = settings.get("family_name") or app.config["APP_NAME"]
             name = settings.get("timezone") or app.config["TIMEZONE"]
             app.config["TIMEZONE"] = name
             app.config["TZINFO"] = ZoneInfo(name)
@@ -150,6 +152,13 @@ def _register_context(app):
     def inject():
         approvals = 0
         unread = 0
+        family_name = getattr(g, "family_name", None)
+        if family_name is None:
+            try:
+                settings = get_db().family_settings.find_one({"_id": "family"}) or {}
+                family_name = settings.get("family_name")
+            except PyMongoError:
+                pass
         user = getattr(g, "user", None)
         if user:
             try:
@@ -161,6 +170,7 @@ def _register_context(app):
                 pass
         return {
             "app_name": app.config["APP_NAME"],
+            "family_name": family_name or app.config["APP_NAME"],
             "locale": getattr(g, "locale", "zh_CN"),
             "celebrate": session.pop("celebrate", None),
             "current_user": getattr(g, "user", None),
