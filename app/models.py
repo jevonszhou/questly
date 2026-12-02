@@ -155,6 +155,7 @@ def create_kid(db, name, avatar, color, pin=None, points=0, actor=None):
         "avatar": avatar or AVATARS[0],
         "color": color or COLORS[0][1],
         "pin_hash": generate_password_hash(pin) if pin else None,
+        "pin_length": len(pin) if pin else None,
         "points": 0,
         "lifetime_points": 0,
         "locale": "zh_CN",
@@ -325,7 +326,10 @@ def goal_for(db, kid, rewards):
 def set_kid_pin(db, kid_id, pin):
     db.users.update_one(
         {"_id": oid(kid_id)},
-        {"$set": {"pin_hash": generate_password_hash(pin) if pin else None},
+        {"$set": {
+            "pin_hash": generate_password_hash(pin) if pin else None,
+            "pin_length": len(pin) if pin else None,
+        },
          "$inc": {"auth_version": 1}},
     )
 
