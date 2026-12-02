@@ -7,7 +7,7 @@ LANGUAGES = {"zh_CN": "简体中文", "en": "English"}
 ENGLISH = {
     "语言": "Language", "默认语言": "System default",
     "切换": "Change", "家庭设置": "Family settings", "家庭名称": "Family name",
-    "默认语言": "Default language", "时区": "Time zone", "保存设置": "Save settings",
+    "默认语言": "Default", "时区": "Time zone", "保存设置": "Save settings",
     "确认保存家庭名称、语言和时区？": "Save the family name, language and time zone?",
     "宠物与积分": "Pets and points", "设置 HP 上限、积分换算比例及参与联动的交易类型。": "Set the HP limit, point conversion rate and transaction types.",
     "管理宠物规则": "Manage pet rules", "首页": "Home", "待审批": "Approvals",
