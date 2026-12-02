@@ -5,7 +5,7 @@ from flask import g
 LANGUAGES = {"zh_CN": "简体中文", "en": "English"}
 
 ENGLISH = {
-    "语言": "Language", "跟随家庭设置": "Use family default",
+    "语言": "Language", "默认语言": "System default",
     "切换": "Change", "家庭设置": "Family settings", "家庭名称": "Family name",
     "默认语言": "Default language", "时区": "Time zone", "保存设置": "Save settings",
     "确认保存家庭名称、语言和时区？": "Save the family name, language and time zone?",

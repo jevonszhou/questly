@@ -1102,6 +1102,7 @@ p.field--full { flex: 1 1 100%; margin: 0; }
 .language-picker select:hover, .language-picker select:focus-visible {
   background: rgba(124, 77, 255, .10); color: var(--grape);
 }
+.language-picker span { font-weight: 800; }
 .language-picker--gate { display: flex; justify-content: flex-end; padding: 10px var(--pad); }
 .kidhead .language-picker { margin-left: auto; }
 .kidhead .language-picker select { background: rgba(255, 255, 255, .85); }

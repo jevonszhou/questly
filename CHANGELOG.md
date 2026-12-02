@@ -9,6 +9,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.1] — 2026-12-02
+
+### Changed
+
+- Updated the language selector label and default-language wording, and removed
+  the selector from the child header.
+
 ## [1.7.0] — 2026-12-02
 
 ### Added
