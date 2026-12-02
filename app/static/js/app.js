@@ -82,7 +82,7 @@
     }
 
     function push(digit) {
-      if (entered.length >= 6) return;
+      if (entered.length >= dots.length) return;
       entered += digit;
       render();
     }
