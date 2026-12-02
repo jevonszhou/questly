@@ -11,6 +11,12 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  document.querySelectorAll("[data-language-select]").forEach(function (select) {
+    select.addEventListener("change", function () {
+      select.form.requestSubmit();
+    });
+  });
+
   /* ---------------------------------------------------------------- confirm
      Any button with data-confirm asks before it submits. */
   document.addEventListener("click", function (e) {

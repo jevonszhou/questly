@@ -7,6 +7,7 @@
         <h1 class="kidhead__name">{{ kid.name }}</h1>
       </div>
     </div>
+    {% include 'partials/language_picker.html' %}
     <a class="bell bell--kid {{ 'has-new' if unread_news }}" href="{{ url_for('kid.news') }}"
        aria-label="最新消息">
       <span class="bell__ico">&#128276;</span>

@@ -18,6 +18,8 @@
       <a href="{{ url_for('parent.settings') }}" class="{{ 'is-active' if request.endpoint in ['parent.settings', 'parent.pet_rules'] }}">{{ _('设置') }}</a>
     </nav>
 
+    {% include 'partials/language_picker.html' %}
+
     <a class="bell {{ 'has-new' if unread_news }}" href="{{ url_for('parent.news') }}"
        title="{{ _('通知') }}" aria-label="{{ _('通知') }}">
       <span class="bell__ico">&#128276;</span>

@@ -9,6 +9,22 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.0] — 2026-12-02
+
+### Added
+
+- Parents can set a username and use it or their email address to sign in.
+- Added family and device language selection for Simplified Chinese and English,
+  with initial English translations for common screens and controls. Some
+  pages and dynamic messages are not yet translated.
+
+### Changed
+
+- Moved language selection into the parent and child headers, with automatic
+  submission when the selection changes.
+- Page titles now display the configured family name.
+- Expanded the page and family dashboard layout and refined the child PIN display.
+
 ## [1.6.3] — 2026-11-26
 
 ### Fixed
