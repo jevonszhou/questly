@@ -19,7 +19,10 @@
     </label>
     <label class="field">
       <span>邮箱</span>
-      <input name="email" type="email" required autocomplete="username">
+      <input name="email" type="email" required autocomplete="email">
+    </label>
+    <label class="field"><span>用户名（可选，用于登录）</span>
+      <input name="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="username" placeholder="字母、数字、下划线、点或连字符">
     </label>
     <label class="field">
       <span>密码</span>

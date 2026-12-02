@@ -2,10 +2,12 @@
 ledger in `transactions` always matches the cached balance on the kid's doc."""
 
 from datetime import datetime, timedelta, timezone
+import re
 
 from bson import ObjectId
 from bson.errors import InvalidId
 from werkzeug.security import check_password_hash, generate_password_hash
+from pymongo.errors import DuplicateKeyError
 
 AVATARS = [
     "\U0001f98a", "\U0001f43c", "\U0001f984", "\U0001f42f", "\U0001f438",
@@ -133,7 +135,11 @@ def has_any_parent(db):
     return db.users.count_documents({"role": "parent"}, limit=1) > 0
 
 
-def create_parent(db, name, email, password):
+def valid_parent_username(username):
+    return not username or bool(re.fullmatch(r"[a-z0-9_.-]{3,40}", username))
+
+
+def create_parent(db, name, email, password, username=""):
     doc = {
         "role": "parent",
         "name": name.strip(),
@@ -145,6 +151,8 @@ def create_parent(db, name, email, password):
         "avatar": "\U0001f9d1",
         "created_at": now(),
     }
+    if username:
+        doc["username"] = username.strip().lower()
     return db.users.insert_one(doc).inserted_id
 
 
@@ -172,8 +180,10 @@ def create_kid(db, name, avatar, color, pin=None, points=0, actor=None):
     return kid_id
 
 
-def verify_parent(db, email, password):
-    user = db.users.find_one({"role": "parent", "email": email.strip().lower()})
+def verify_parent(db, identity, password):
+    identity = identity.strip().lower()
+    field = "email" if "@" in identity else "username"
+    user = db.users.find_one({"role": "parent", field: identity})
     if user and check_password_hash(user["password_hash"], password):
         return user
     return None
@@ -192,13 +202,25 @@ def check_password(user, password):
     return check_password_hash(user["password_hash"], password)
 
 
-def update_parent(db, parent_id, name=None, email=None, avatar=None):
+def update_parent(db, parent_id, name=None, email=None, avatar=None, username=None):
     """Update a grown-up's profile. Returns (ok, error_message)."""
     _id = oid(parent_id)
     if not _id:
         return False, "找不到此账户。"
 
     changes = {}
+    unset = {}
+
+    if username is not None:
+        username = username.strip().lower()
+        if not valid_parent_username(username):
+            return False, "用户名须为 3 至 40 位字母、数字、下划线、点或连字符。"
+        if username:
+            if db.users.find_one({"username": username, "_id": {"$ne": _id}}):
+                return False, "此用户名已被使用。"
+            changes["username"] = username
+        else:
+            unset["username"] = ""
 
     if name is not None:
         name = name.strip()[:40]
@@ -218,10 +240,18 @@ def update_parent(db, parent_id, name=None, email=None, avatar=None):
     if avatar:
         changes["avatar"] = avatar[:8]
 
-    if not changes:
+    if not changes and not unset:
         return False, "没有需要保存的内容。"
 
-    result = db.users.update_one({"_id": _id, "role": "parent"}, {"$set": changes})
+    update = {}
+    if changes:
+        update["$set"] = changes
+    if unset:
+        update["$unset"] = unset
+    try:
+        result = db.users.update_one({"_id": _id, "role": "parent"}, update)
+    except DuplicateKeyError:
+        return False, "邮箱或用户名已被使用。"
     if not result.matched_count:
         return False, "找不到此账户。"
     return True, None

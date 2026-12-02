@@ -35,6 +35,10 @@ def ensure_indexes(db):
         unique=True,
         partialFilterExpression={"email": {"$type": "string"}},
     )
+    db.users.create_index(
+        [("username", ASCENDING)], unique=True,
+        partialFilterExpression={"username": {"$type": "string"}},
+    )
     db.rewards.create_index([("active", DESCENDING), ("cost", ASCENDING)])
     db.transactions.create_index([("kid_id", ASCENDING), ("created_at", DESCENDING)])
     db.transactions.create_index([("created_at", DESCENDING)])

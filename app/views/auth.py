@@ -4,10 +4,11 @@ from datetime import datetime, timezone, timedelta
 import hashlib
 import hmac
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from pymongo.errors import DuplicateKeyError
 
 from ..db import get_db
 from ..models import (create_parent, get_user, has_any_parent,
-                      verify_kid_pin, verify_parent)
+                      verify_kid_pin, verify_parent, valid_parent_username)
 
 bp = Blueprint("auth", __name__)
 
@@ -58,6 +59,7 @@ def setup():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip()
+        username = request.form.get("username", "").strip().lower()
         password = request.form.get("password", "")
         confirm = request.form.get("confirm", "")
         family_name = request.form.get("family_name", "我们的家").strip()[:80]
@@ -68,6 +70,8 @@ def setup():
             error = "请完整填写所有必填字段。"
         elif "@" not in email:
             error = "请输入有效的邮箱地址。"
+        elif not valid_parent_username(username):
+            error = "用户名须为 3 至 40 位字母、数字、下划线、点或连字符。"
         elif len(password) < 8:
             error = "密码至少需要 8 个字符。"
         elif password != confirm:
@@ -83,7 +87,11 @@ def setup():
         if error:
             flash(error, "error")
         else:
-            uid = create_parent(db, name, email, password)
+            try:
+                uid = create_parent(db, name, email, password, username)
+            except DuplicateKeyError:
+                flash("邮箱或用户名已被使用。", "error")
+                return render_template("auth/setup.html")
             db.family_settings.update_one(
                 {"_id": "family"},
                 {"$set": {"family_name": family_name, "timezone": timezone_name,
@@ -123,17 +131,17 @@ def parent_login():
             _clear_attempts(db, "parent", email)
             _sign_in(user, remember=remember)
             response = redirect(url_for("parent.dashboard"))
-            # Remember the address to save typing next time — never the password.
+            # Remember the login identifier, never the password.
             if remember:
                 response.set_cookie(
-                    REMEMBER_COOKIE, user["email"],
+                    REMEMBER_COOKIE, email.strip().lower(),
                     max_age=60 * 60 * 24 * 365, httponly=True, samesite="Lax",
                     secure=current_app.config["SESSION_COOKIE_SECURE"],
                 )
             else:
                 response.delete_cookie(REMEMBER_COOKIE)
             return response
-        flash("邮箱或密码错误。", "error")
+        flash("用户名、邮箱或密码错误。", "error")
 
     return render_template(
         "auth/parent_login.html",
@@ -165,7 +173,7 @@ def kid_login(kid_id):
 @bp.post("/logout")
 def logout():
     session.clear()
-    # The remembered email survives logout on purpose — it saves typing and
+    # The remembered login identifier survives logout — it saves typing and
     # is not a credential. "Forget me" on the login page clears it.
     return redirect(url_for("public.who"))
 
@@ -174,5 +182,5 @@ def logout():
 def forget_me():
     response = redirect(url_for("auth.parent_login"))
     response.delete_cookie(REMEMBER_COOKIE)
-    flash("已清除已记住的邮箱，下次登录时需要重新输入。", "info")
+    flash("已清除已记住的登录账号，下次登录时需要重新输入。", "info")
     return response

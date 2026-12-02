@@ -1,5 +1,6 @@
 from flask import (Blueprint, flash, g, jsonify, redirect, render_template,
                    request, url_for, current_app)
+from pymongo.errors import DuplicateKeyError
 
 from ..db import get_db
 from ..models import (AVATARS, COLORS, PARENT_AVATARS, REPEAT_CHOICES,
@@ -13,7 +14,7 @@ from ..models import (AVATARS, COLORS, PARENT_AVATARS, REPEAT_CHOICES,
                       add_channel, get_channel, remove_channel,
                       update_channel,
                       set_parent_password, stock_label, stock_mode,
-                      update_parent)
+                      update_parent, valid_parent_username)
 from ..notify import (CHANNELS, channel_summary, compose, deliver,
                       signal_groups,
                       events_for, fanout, mark_all_read, notify, notify_many,
@@ -582,17 +583,25 @@ def add_parent():
     db = get_db()
     name = request.form.get("name", "").strip()[:40]
     email = request.form.get("email", "").strip().lower()
+    username = request.form.get("username", "").strip().lower()
     password = request.form.get("password", "")
 
     if not name or "@" not in email:
         flash("Need a name and a valid email address.", "error")
+    elif not valid_parent_username(username):
+        flash("用户名须为 3 至 40 位字母、数字、下划线、点或连字符。", "error")
     elif len(password) < 8:
         flash("Use a password of at least 8 characters.", "error")
     elif db.users.find_one({"email": email}):
         flash("Someone already uses that email.", "error")
+    elif username and db.users.find_one({"username": username}):
+        flash("此用户名已被使用。", "error")
     else:
-        create_parent(db, name, email, password)
-        flash(f"{name} can now log in as a grown-up.", "success")
+        try:
+            create_parent(db, name, email, password, username)
+            flash(f"{name} can now log in as a grown-up.", "success")
+        except DuplicateKeyError:
+            flash("邮箱或用户名已被使用。", "error")
     return redirect(url_for("parent.family"))
 
 
@@ -750,6 +759,7 @@ def update_profile():
         get_db(), g.user["_id"],
         name=request.form.get("name", ""),
         email=request.form.get("email", ""),
+        username=request.form.get("username"),
         avatar=request.form.get("avatar") or None,
     )
     flash(error if error else "Saved.", "error" if error else "success")

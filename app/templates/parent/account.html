@@ -21,8 +21,11 @@
       <input name="name" value="{{ me.name }}" maxlength="40" required>
     </label>
     <label class="field field--grow">
-      <span>电子邮箱 <em>(登录账号)</em></span>
-      <input name="email" type="email" value="{{ me.email }}" required autocomplete="username">
+      <span>电子邮箱 <em>(可用于登录)</em></span>
+      <input name="email" type="email" value="{{ me.email }}" required autocomplete="email">
+    </label>
+    <label class="field field--grow"><span>用户名（可选，用于登录）</span>
+      <input name="username" value="{{ me.username or '' }}" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]{3,40}" autocomplete="username" placeholder="字母、数字、下划线、点或连字符">
     </label>
 
     <fieldset class="field field--full">
