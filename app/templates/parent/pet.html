@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ kid.name }}的宠物 · {{ app_name }}{% endblock %}
+{% block title %}{{ kid.name }}的宠物 · {{ family_name }}{% endblock %}
 {% block content %}
 <a class="backlink" href="{{ url_for('parent.kid_detail', kid_id=kid._id) }}">&larr; 返回 {{ kid.name }}</a>
 <section class="card pet-card">
