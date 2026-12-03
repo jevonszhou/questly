@@ -53,6 +53,7 @@ ENGLISH = {
     "我的宠物": "My pet", "我的消息": "My messages", "全部标为已读": "Mark all as read",
     "还没有通知。": "No notifications yet.", "选择外观": "Choose appearance", "应用": "Apply",
     "返回首页": "Back to home", "保存更改": "Save changes", "启用": "Enable", "停用": "Disable",
+    "待交付奖励": "Rewards to hand over", "待审核任务": "Quests to check", "项待处理": "waiting", "（已扣除）": "already deducted", "没有待交付的奖励。": "Nothing to hand over.", "当前没有待审核事项。": "All caught up.",
 }
 
 

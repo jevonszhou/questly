@@ -792,7 +792,8 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   .topnav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; flex-wrap: nowrap; }
   /* the nav drops to its own row here, so keep the bell with the account
      controls on the right instead of stranded beside the logo */
-  .topbar .bell { margin-left: auto; }
+  .language-picker { margin-left: auto; }
+  .topbar .bell { margin-left: 0; }
   .topnav a { flex: 0 0 auto; }
   .topbar__out { margin-left: 0; }
   .whoami { padding: 5px; }
@@ -1093,15 +1094,19 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   border: 2px solid var(--line); border-radius: var(--r-md); background: #fbfaff;
   font: inherit;
 }
-.language-picker { margin: 0; flex: 0 0 auto; }
+.language-picker {
+  padding: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(124, 77, 255, .10);
+  transition: background .15s, transform .12s;
+}
 .language-picker select {
-  border: 0; border-radius: 999px; padding: 8px 14px;
+  border: 0; padding: 8px 14px;
   background: transparent; color: var(--ink-2); cursor: pointer;
   font-size: .95rem; font-weight: 800; max-width: 11rem;
-  background: rgba(124, 77, 255, .10);
-  transition: background .15s, transform .12s;  
 }
-.language-picker select:hover, .language-picker select:focus-visible {
+.language-picker:hover, .language-picker:focus-visible {
   background: rgba(124, 77, 255, .10); color: var(--grape);
 }
 .language-picker--gate { display: flex; justify-content: flex-end; padding: 10px var(--pad); }
