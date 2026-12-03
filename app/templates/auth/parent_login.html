@@ -35,10 +35,10 @@
   {% if remembered %}
     <form method="post" action="{{ url_for('auth.forget_me') }}">
       {{ csrf_field() }}
-      <button class="linkbtn" type="submit">不是 {{ remembered }}？清除已记住的账号</button>
+      <button class="linkbtn" type="submit">{{ _('不是') }} {{ remembered }}？{{ _('清除已记住的账号') }}</button>
     </form>
   {% endif %}
 
-  <a class="gate__back" href="{{ url_for('public.who') }}">&larr; 返回成员选择</a>
+  <a class="gate__back" href="{{ url_for('public.who') }}">&larr; {{ _('返回成员选择') }}</a>
 </div>
 {% endblock %}

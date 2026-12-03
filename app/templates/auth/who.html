@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Who's here? &middot; {{ family_name }}{% endblock %}
+{% block title %}{{ _('Who\'s here?') }} &middot; {{ family_name }}{% endblock %}
 {% block body_class %}gate{% endblock %}
 {% block chrome %}{% endblock %}
 
@@ -28,7 +28,7 @@
   </div>
 
   <a class="gate__grown" href="{{ url_for('auth.parent_login') }}">
-    <span>&#129485;</span> 家长登录
+    <span>&#129485;</span> {{ _('家长登录') }}
   </a>
 </div>
 {% endblock %}

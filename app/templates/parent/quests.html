@@ -4,16 +4,16 @@
 {% block content %}
 <div class="section__head section__head--page">
   <h2>{{ _('任务管理') }}</h2>
-  <span class="section__hint">{{ quests | selectattr('active') | list | length }} 项启用中</span>
+  <span class="section__hint">{{ quests | selectattr('active') | list | length }} {{ _('项启用中') }}</span>
 </div>
 
 <section class="card card--form">
   <h2 class="card__title">{{ _('添加任务') }}</h2>
-  <p class="card__note">孩子提交完成申请后，由家长审批；批准后才会发放积分。每周期次数大于 1 时，可重复完成该任务。</p>
+  <p class="card__note">{{ _('孩子提交完成申请后，由家长审批；批准后才会发放积分。每周期次数大于 1 时，可重复完成该任务。') }}</p>
   <form method="post" action="{{ url_for('parent.create_quest') }}" class="formgrid">
     {{ csrf_field() }}
     <label class="field field--emoji">
-      <span>图标</span>
+      <span>{{ _('图标') }}</span>
       <input name="emoji" maxlength="4" value="&#11088;" class="emoji-input">
     </label>
     <label class="field field--grow">

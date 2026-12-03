@@ -92,7 +92,7 @@
         <span class="feed__delta {{ 'is-up' if t.delta > 0 else 'is-down' }}">{{ t.delta | signed }}</span>
         <div class="feed__text">
           <p><strong>{{ t.kid_name }}</strong> &middot; {{ t.reason }}</p>
-          <span class="feed__when">{{ t.created_at | ago }} &middot; 操作人：{{ t.actor_name }}</span>
+          <span class="feed__when">{{ t.created_at | ago }} &middot; {{ _('操作人：') }} {{ t.actor_name }}</span>
         </div>
       </div>
     {% else %}
