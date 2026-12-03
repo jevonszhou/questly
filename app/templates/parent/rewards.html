@@ -149,7 +149,7 @@
             {{ _('重新上架') if not r.active else _('下架') }}
           </button>
           <button class="btn btn--danger btn--sm" type="submit" name="action" value="delete"
-                  data-confirm="{{ _('确定从商城删除「{{ r.title }}」吗？') }}">{{ _('删除') }}</button>
+                  data-confirm="{{ _('确定从商城删除「{0}」吗？').format(r.title) }}">{{ _('删除') }}</button>
         </div>
       </form>
     </details>

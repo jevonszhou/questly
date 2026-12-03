@@ -62,10 +62,10 @@ ENGLISH = {
     "每周期数量": "How many", "周期": "Every", "每天": "Daily", "每周": "Weekly", "每月": "Monthly",
     "适用范围": "For", "每个孩子": "Each child", "全家共享": "The whole family to share",
     "库存会按周期自动重置。": "Resets on its own — nothing to top up.", "上架奖励": "Add to shop", "已下架": "hidden",
-    "重新上架": "Show in shop", "下架": "Hide from shop", "确定从商城删除「\{\{ r.title \}\}」吗？": "Delete '\{\{ r.title \}\}' from the shop?",
+    "重新上架": "Show in shop", "下架": "Hide from shop", "确定从商城删除「{0}」吗？": "Delete '{0}' from the shop?",
     "还没有奖励，请在上方添加。": "No rewards yet. Add the first one above.",
     "项启用中": "active",
-    "孩子提交完成申请后，由家长审批；批准后才会发放积分。每周期次数大于 1 时，可重复完成该任务。": "Kids tap \"Done!\" and you approve it — points land after that. Set \<strong\>Times each\</strong\> above 1 for something worth doing more than once, like a tidy-up round.",
+    "孩子提交完成申请后，由家长审批；批准后才会发放积分。每周期次数大于 1 时，可重复完成该任务。": "Kids tap &quot;Done!&quot; and you approve it — points land after that. Set &lt;strong&gt;Times each&lt;/strong&gt; above 1 for something worth doing more than once, like a tidy-up round.",
 }
 
 
