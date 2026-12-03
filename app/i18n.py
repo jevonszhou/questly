@@ -55,7 +55,7 @@ ENGLISH = {
     "返回首页": "Back to home", "保存更改": "Save changes", "启用": "Enable", "停用": "Disable",
     "待交付奖励": "Rewards to hand over", "待审核任务": "Quests to check", "项待处理": "waiting",
     "（已扣除）": "already deducted", "没有待交付的奖励。": "Nothing to hand over.", "当前没有待审核事项。": "All caught up.",
-    "家庭成员": "Who's here?", "不是":"Not", "清除已记住的账号": "Forget this email","操作人：": "by",
+    "成员": "Who's here?", "不是":"Not", "清除已记住的账号": "Forget this email","操作人：": "by",
     "项上架中": "on sale", "图标": "Icon", "名称": "Name", "积分": "Points", "说明": "Description", "（可选）": "(optional)",
     "库存设置": "How many are available?", "不限量": "Unlimited", "固定库存": "A fixed number", "周期限量": "Some every day/week",
     "总库存": "Total available", "兑换后库存会减少，拒绝兑换时会恢复。": "Counts down as they're bought, and doesn't come back.",
