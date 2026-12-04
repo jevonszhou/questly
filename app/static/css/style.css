@@ -147,7 +147,7 @@ input, select, button, textarea { font: inherit; color: inherit; }
 .topnav a:hover { background: rgba(124, 77, 255, .10); color: var(--grape); }
 .topnav a.is-active { background: var(--grape); color: #fff; }
 .topbar__menu { display: none; }
-.topnav__language { display: none; }
+.topnav__language, .topnav__account { display: none; }
 
 .pip {
   display: inline-block;
@@ -791,7 +791,7 @@ p.field--full { flex: 1 1 100%; margin: 0; }
 /* --- compact parent navigation ----------------------------------------- */
 @media (max-width: 1080px) {
   .topbar__inner { position: relative; gap: 10px; }
-  .topbar__language { display: none; }
+  .topbar__language, .topbar__account { display: none; }
   .topbar__inner > .bell { margin-left: auto; }
   .topbar__menu { display: inline-flex; font-size: 1.15rem; line-height: 1; }
   .topnav {
@@ -804,6 +804,10 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   }
   .topnav.is-open { display: flex; }
   .topnav a { display: block; }
+  .topnav__account { display: block; padding: 8px 0 0; margin-top: 4px; border-top: 1px solid var(--line); }
+  .topnav__account .topbar__out { justify-content: space-between; }
+  .topnav .whoami { display: inline-flex; min-width: 0; }
+  .topnav .whoami__name { display: inline; overflow-wrap: anywhere; }
   .topnav__language { display: block; padding: 8px 0 0; margin-top: 4px; border-top: 1px solid var(--line); }
   .topnav__language .language-picker { width: 100%; }
   .topnav__language .language-picker select { width: 100%; max-width: none; padding: 8px 6px; }
