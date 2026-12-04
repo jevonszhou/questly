@@ -6,7 +6,7 @@
       <span class="brand__name">{{ app_name }}</span>
     </a>
 
-    <nav class="topnav">
+    <nav class="topnav" id="parent-navigation" aria-label="{{ _('菜单') }}">
       <a href="{{ url_for('parent.dashboard') }}" class="{{ 'is-active' if request.endpoint == 'parent.dashboard' }}">{{ _('首页') }}</a>
       <a href="{{ url_for('parent.approvals') }}" class="{{ 'is-active' if request.endpoint == 'parent.approvals' }}">
         {{ _('待审批') }}
@@ -31,6 +31,11 @@
       <a class="whoami" href="{{ url_for('parent.account') }}" title="{{ _('我的账户') }}"><span class="whoami__face">{{ current_user.avatar or '🧑' }}</span><span class="whoami__name">{{ current_user.name }}</span></a>
       <button class="btn btn--ghost btn--sm" type="submit">{{ _('退出') }}</button>
     </form>
+    <button class="topbar__menu btn btn--ghost btn--sm" type="button"
+            aria-label="{{ _('菜单') }}" aria-controls="parent-navigation" aria-expanded="false"
+            data-nav-toggle>
+      <span aria-hidden="true">&#9776;</span>
+    </button>
   </div>
 </header>
 {% endif %}

@@ -11,6 +11,31 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  if (navToggle) {
+    const nav = document.getElementById(navToggle.getAttribute("aria-controls"));
+    const closeNav = function () {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
+    navToggle.addEventListener("click", function () {
+      const open = nav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (event) {
+      if (!nav.contains(event.target) && !navToggle.contains(event.target)) closeNav();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) closeNav();
+    });
+  }
+
   document.querySelectorAll("[data-language-select]").forEach(function (select) {
     select.addEventListener("change", function () {
       select.form.requestSubmit();
