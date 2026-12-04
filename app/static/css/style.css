@@ -697,7 +697,7 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   width: min(520px, calc(100% - (calc(var(--pad) - env(safe-area-inset-left, 0px))) * 2));
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   padding: 6px;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-xl);
   border: 1px solid rgba(255, 255, 255, .7);
   background: rgba(250, 249, 255, .88);
   box-shadow: 0 12px 36px rgba(36, 27, 58, .16),

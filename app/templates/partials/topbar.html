@@ -9,12 +9,12 @@
     <nav class="topnav" id="parent-navigation" aria-label="{{ _('菜单') }}">
       <a href="{{ url_for('parent.dashboard') }}" class="{{ 'is-active' if request.endpoint == 'parent.dashboard' }}">{{ _('首页') }}</a>
       <a href="{{ url_for('parent.approvals') }}" class="{{ 'is-active' if request.endpoint == 'parent.approvals' }}">
-        {{ _('审批') }}
+        {{ _('待审批') }}
         {% if approvals_waiting %}<span class="pip">{{ approvals_waiting }}</span>{% endif %}
       </a>
-      <a href="{{ url_for('parent.rewards') }}" class="{{ 'is-active' if request.endpoint == 'parent.rewards' }}">{{ _('奖励') }}</a>
+      <a href="{{ url_for('parent.rewards') }}" class="{{ 'is-active' if request.endpoint == 'parent.rewards' }}">{{ _('奖励商城') }}</a>
       <a href="{{ url_for('parent.quests') }}" class="{{ 'is-active' if request.endpoint == 'parent.quests' }}">{{ _('任务') }}</a>
-      <a href="{{ url_for('parent.family') }}" class="{{ 'is-active' if request.endpoint == 'parent.family' }}">{{ _('家庭') }}</a>
+      <a href="{{ url_for('parent.family') }}" class="{{ 'is-active' if request.endpoint == 'parent.family' }}">{{ _('家庭成员') }}</a>
       <a href="{{ url_for('parent.settings') }}" class="{{ 'is-active' if request.endpoint in ['parent.settings', 'parent.pet_rules'] }}">{{ _('设置') }}</a>
       <div class="topnav__account">{% include 'partials/parent_account_controls.html' %}</div>
       <div class="topnav__language">{% include 'partials/language_picker.html' %}</div>
