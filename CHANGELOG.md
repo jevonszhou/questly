@@ -9,6 +9,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.3] — 2026-12-04
+
+### Changed
+
+- Refined the parent account controls on small screens.
+- Updated child navigation labels and their English translations.
+
 ## [1.7.2] — 2026-12-04
 
 ### Changed

@@ -13,7 +13,7 @@ ENGLISH = {
     "管理宠物规则": "Manage pet rules", "首页": "Home", "待审批": "Approvals",
     "奖励商城": "Rewards", "任务": "Quests", "家庭成员": "Family", "设置": "Settings",
     "通知": "Notifications", "我的账户": "My account", "退出": "Log out",
-    "商城": "Shop", "我的记录": "My activity", "外观": "Appearance", "宠物": "Pet",
+    "商城": "Shop", "我的": "Me", "外观": "Theme", "宠物": "Pet",
     "家长登录": "Grown-up login", "用户名或邮箱": "Username or email", "密码": "Password",
     "在此设备上保持登录": "Stay signed in on this device", "登录": "Log in",
     "管理家庭、任务、积分和奖励商城。": "Manage your family, quests, points and rewards.",
