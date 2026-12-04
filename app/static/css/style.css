@@ -818,8 +818,7 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   .topbar__inner { gap: 10px; }
   .topbar .bell { margin-left: auto; }
   .topbar__out { margin-left: 0; }
-  .whoami { padding: 0; }
-  .whoami__face {width: 40px; height: 40px; font-size: 1.15rem; }
+  .whoami { padding: 5px; }
   .whoami__name { display: none; }   /* keep the avatar tappable */
   .kidhead__name { font-size: 1.4rem; }
   .kidhead__face { width: 52px; height: 52px; font-size: 2.1rem; }

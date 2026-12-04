@@ -9,6 +9,14 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.4] — 2026-12-04
+
+### Changed
+
+- Moved parent account and logout controls into the compact navigation menu.
+- Shortened parent navigation labels and refined their English translations.
+- Adjusted account control styling on small screens.
+
 ## [1.7.3] — 2026-12-04
 
 ### Changed
