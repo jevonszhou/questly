@@ -9,6 +9,14 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.5] — 2026-12-04
+
+### Changed
+
+- Refreshed the child navigation bar with a translucent frosted-glass style
+  and theme-aware selection colors.
+- Updated the parent navigation menu label.
+
 ## [1.7.4] — 2026-12-04
 
 ### Changed

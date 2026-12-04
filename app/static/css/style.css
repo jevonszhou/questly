@@ -694,27 +694,40 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 50;
-  width: min(520px, calc(100% - 24px));
-  display: grid; grid-template-columns: repeat(6, 1fr);
-  padding: 8px;
-  border-radius: var(--r-xl);
-  background: rgba(255, 255, 255, .93);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-lift);
+  width: min(520px, calc(100% - (calc(var(--pad) - env(safe-area-inset-left, 0px))) * 2));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 6px;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(255, 255, 255, .7);
+  background: rgba(250, 249, 255, .88);
+  box-shadow: 0 12px 36px rgba(36, 27, 58, .16),
+              inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .tabbar {
+    background: rgba(250, 249, 255, .64);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
 }
 .tabbar a, .tabbar button {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   width: 100%;
-  padding: 8px 2px;
+  min-height: 52px; padding: 6px 2px;
   border: 0; border-radius: var(--r-md);
   background: none;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: .72rem; font-weight: 800;
   cursor: pointer;
 }
 .tabbar__ico { font-size: 1.35rem; line-height: 1; }
-.tabbar a.is-active { background: rgba(124, 77, 255, .12); color: var(--grape); }
-.tabbar a:hover, .tabbar button:hover { color: var(--grape); }
+.tabbar a.is-active {
+  background: rgba(124, 77, 255, .12);
+  background: color-mix(in srgb, var(--kid) 15%, transparent);
+  color: var(--kid);
+}
+.tabbar a:hover, .tabbar button:hover { color: var(--kid); }
+.tabbar a:focus-visible, .tabbar button:focus-visible { outline: 3px solid var(--kid); outline-offset: -3px; }
 
 /* --- flashes and celebration -------------------------------------------- */
 .flashes { display: flex; flex-direction: column; gap: 8px; }
