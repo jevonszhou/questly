@@ -9,6 +9,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.6] — 2026-12-04
+
+### Changed
+
+- Adjusted the placement of the language selector on signed-out pages.
+
 ## [1.7.5] — 2026-12-04
 
 ### Changed

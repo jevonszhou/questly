@@ -27,11 +27,11 @@
   <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
   {% block chrome %}{% include 'partials/topbar.html' %}{% endblock %}
-  {% if not current_user %}
-    <div class="language-picker--gate">{% include 'partials/language_picker.html' %}</div>
-  {% endif %}
 
   <main class="page">
+    {% if not current_user %}
+      <div class="language-picker--gate">{% include 'partials/language_picker.html' %}</div>
+    {% endif %}
     {% include 'partials/flashes.html' %}
     {% block content %}{% endblock %}
   </main>

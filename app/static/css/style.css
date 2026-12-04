@@ -1149,7 +1149,13 @@ p.field--full { flex: 1 1 100%; margin: 0; }
 .language-picker:hover, .language-picker:focus-visible {
   background: rgba(124, 77, 255, .10); color: var(--grape);
 }
-.language-picker--gate { display: flex; justify-content: flex-end; padding: 10px var(--pad); }
+.language-picker--gate {
+  display: flex;
+  justify-content: flex-end;
+  position: absolute;
+  top: calc(var(--pad) + env(safe-area-inset-top, 0px));
+  right: calc(var(--pad) + env(safe-area-inset-right, 0px));
+ }
 .kidhead .language-picker { margin-left: auto; }
 .kidhead .language-picker select { background: rgba(255, 255, 255, .85); }
 @media (max-width: 600px) {
