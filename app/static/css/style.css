@@ -823,7 +823,7 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   .topnav .whoami__name { display: inline; overflow-wrap: anywhere; }
   .topnav__language { display: block; padding: 8px 0 0; margin-top: 4px; border-top: 1px solid var(--line); }
   .topnav__language .language-picker { width: 100%; }
-  .topnav__language .language-picker select { width: 100%; max-width: none; padding: 8px 6px; }
+  .topnav__language .language-picker select { width: 100%; max-width: none; padding: 8px 14px; }
 }
 
 /* --- small screens ------------------------------------------------------ */
@@ -1135,14 +1135,13 @@ p.field--full { flex: 1 1 100%; margin: 0; }
   font: inherit;
 }
 .language-picker {
-  padding: 0 8px;
   flex: 0 0 auto;
   border-radius: 999px;
   background: rgba(124, 77, 255, .10);
   transition: background .15s, transform .12s;
 }
 .language-picker select {
-  border: 0; padding: 8px 4px;
+  border: 0; padding: 8px 14px;
   background: transparent; color: var(--ink-2); cursor: pointer;
   font-size: .95rem; font-weight: 800; max-width: 11rem;
 }
