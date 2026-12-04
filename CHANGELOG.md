@@ -9,6 +9,14 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.7.2] — 2026-12-04
+
+### Changed
+
+- Improved interface translations and page styling.
+- Added a compact parent navigation menu for screens up to 1080 pixels wide,
+  with language selection at the bottom of the menu.
+
 ## [1.7.1] — 2026-12-02
 
 ### Changed

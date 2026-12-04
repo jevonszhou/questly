@@ -16,9 +16,10 @@
       <a href="{{ url_for('parent.quests') }}" class="{{ 'is-active' if request.endpoint == 'parent.quests' }}">{{ _('任务') }}</a>
       <a href="{{ url_for('parent.family') }}" class="{{ 'is-active' if request.endpoint == 'parent.family' }}">{{ _('家庭成员') }}</a>
       <a href="{{ url_for('parent.settings') }}" class="{{ 'is-active' if request.endpoint in ['parent.settings', 'parent.pet_rules'] }}">{{ _('设置') }}</a>
+      <div class="topnav__language">{% include 'partials/language_picker.html' %}</div>
     </nav>
 
-    {% include 'partials/language_picker.html' %}
+    <div class="topbar__language">{% include 'partials/language_picker.html' %}</div>
 
     <a class="bell {{ 'has-new' if unread_news }}" href="{{ url_for('parent.news') }}"
        title="{{ _('通知') }}" aria-label="{{ _('通知') }}">
