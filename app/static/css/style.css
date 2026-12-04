@@ -842,7 +842,6 @@ p.field--full { flex: 1 1 100%; margin: 0; }
 }
 @media (max-width: 480px) {
   .topbar__inner { gap: 6px; flex-wrap: nowrap; }
-  .topbar .brand__name { display: none; }
   .topbar__out { gap: 4px; }
 }
 
@@ -1158,6 +1157,6 @@ p.field--full { flex: 1 1 100%; margin: 0; }
 .kidhead .language-picker { margin-left: auto; }
 .kidhead .language-picker select { background: rgba(255, 255, 255, .85); }
 @media (max-width: 600px) {
-  .language-picker select { max-width: 8rem; padding: 8px; }
+  .language-picker select { max-width: 8rem; }
   .kidhead__row { gap: 6px; }
 }
