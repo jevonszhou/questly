@@ -12,7 +12,7 @@
         {{ _('审批') }}
         {% if approvals_waiting %}<span class="pip">{{ approvals_waiting }}</span>{% endif %}
       </a>
-      <a href="{{ url_for('parent.rewards') }}" class="{{ 'is-active' if request.endpoint == 'parent.rewards' }}">{{ _('商城') }}</a>
+      <a href="{{ url_for('parent.rewards') }}" class="{{ 'is-active' if request.endpoint == 'parent.rewards' }}">{{ _('奖励') }}</a>
       <a href="{{ url_for('parent.quests') }}" class="{{ 'is-active' if request.endpoint == 'parent.quests' }}">{{ _('任务') }}</a>
       <a href="{{ url_for('parent.family') }}" class="{{ 'is-active' if request.endpoint == 'parent.family' }}">{{ _('家庭') }}</a>
       <a href="{{ url_for('parent.settings') }}" class="{{ 'is-active' if request.endpoint in ['parent.settings', 'parent.pet_rules'] }}">{{ _('设置') }}</a>
